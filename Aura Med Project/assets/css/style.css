@@ -1,0 +1,118 @@
+/* Variables */
+:root {
+    --green-dark:   #1b5e20;
+    --green-main:   #2e7d32;
+    --green-light:  #66bb6a;
+    --green-bg:     #e8f5e9;
+    --green-bg2:    #f1f8e9;
+    --shadow:       0 10px 40px rgba(0, 0, 0, 0.10);
+    --radius:       16px;
+}
+
+/* This makes the "body" fill the whole screen */
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+/* This tells the content area to grow and push the footer down */
+.content-wrapper {
+    flex: 1 0 auto;
+}
+
+/* Keeps the footer from shrinking */
+footer {
+    flex-shrink: 0;
+}
+
+/*Pages auth*/
+body.auth-page {
+    background: linear-gradient(135deg, var(--green-bg) 0%, var(--green-bg2) 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.auth-card {
+    border: none;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.brand-logo {
+    font-size: 2.5rem;
+    color: var(--green-main);
+}
+
+/* Formulaires */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--green-main);
+    box-shadow: 0 0 0 0.2rem rgba(46, 125, 50, 0.15);
+}
+
+/* Boutons*/
+.btn-success {
+    background-color: var(--green-main);
+    border-color: var(--green-main);
+}
+
+.btn-success:hover {
+    background-color: var(--green-dark);
+    border-color: var(--green-dark);
+}
+
+/* Animation shake (erreur login)*/
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25%       { transform: translateX(-6px); }
+    75%       { transform: translateX(6px); }
+}
+
+/* Navbar */
+.navbar-brand i {
+    color: var(--green-light);
+}
+
+/*Tables admin*/
+.table thead {
+    background-color: var(--green-main);
+    color: white;
+}
+
+/* Badges statut commande */
+.badge-pending { background-color: #ffa726; }
+.badge-confirmed { background-color: #42a5f5; }
+.badge-shipped { background-color: #ab47bc; }
+.badge-delivered { background-color: var(--green-main); }
+.badge-canceled      { background-color: #ef5350; }
+
+/* Cards catalogue*/
+.med-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.med-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+.med-card img {
+    border-radius: 12px 12px 0 0;
+    object-fit: cover;
+    height: 180px;
+    width: 100%;
+}
+
+/* Alerte stock faible */
+.stock-low  { color: #ef5350; font-weight: 600; }
+.stock-ok   { color: var(--green-main); font-weight: 600; }
